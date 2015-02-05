@@ -1,0 +1,272 @@
+*Welcome to the API wiki !* 
+
+
+** REST APIs
+- All API access is over HTTPS and data is sent and received as JSON. 
+- To use the API layer, your application will make an HTTP request and parse the response. 
+- The response format is JSON.
+- Your methods will be the standard HTTP methods like GET, PUT and POST.
+
+- Appropriate *HTTP verbs* for each action are listed below:
+|--------+----------------------------------------------|
+| *Verb* | *Description*                                |
+|--------+----------------------------------------------|
+| GET    | Used for retrieving resources.               |
+|--------+----------------------------------------------|
+| PUT    | Used for replacing resources or collections. |
+|--------+----------------------------------------------|
+| POST   | Used for creating resources.                 |
+|--------+----------------------------------------------|
+
+- *Client Errors*
+- *HTTP Redirects*
+
+*** Resources
+Following is the list of current REST APIs provided by dataservice:
+- /labs [GET, POST]
+- /labs/<int:id> [GET]
+- /labs/<int:id>/<param> [GET]
+- /institutes [GET, POST]
+- /disciplines [GET, POST]
+- /technologies [GET, POST]
+
+**** /labs
+***** Resource URL
+#+BEGIN_EXAMPLE
+/labs
+#+END_EXAMPLE
+
+ - *GET* - Corresponds to retrieving all labs from database 
+ 
+***** Parameters
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *lab_id*                | This parameter lists the id of a lab. *Example Value:* cse02                                                                                                                   |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *name*                  | Specifies the name of lab. *Example Value:*  Computer Programming                                                                                                              |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *slug*                  | Part of the url which identifies a lab uniquely. *Example Value:* cse01-ds_new in https://bitbucket.org/virtual-labs/cse01-ds_new                                              |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *discipline*            | Returns a dictionary with details of lab discipline. *Example Value:* {"dnc": null, "id": 1, "name": "cse"}                                                                    |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *institute*             | Returns a dictionary with details of the institute to which the lab belongs. *Example Value:* {"coordinator": null, "id": 1, "integration_coordinator": null, "name": "IIIT" } |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *repo_url*              | Returns the url of the repository, in which the sources of lab are present. *Example Value:* https://bitbucket.org/virtual-labs/cse01-ds_new                                   |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *hosted_url*            | Specifies the url, where lab is hosted. *Example Value:* http://virtual-labs.ac.in/labs/cse01/                                                                                                                                           |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *number_of_experiments* | Returns a number equivalent to total experiments in a lab.                                                                                                                     |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *integration_level*     | Returns an integer, specifying the integration status of the lab                                                                                                               |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *type_of_lab*           | Specifies the lab type in form of a string. *Example Value:* Simulation Lab                                                                                                                                     |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *remarks*               | Specifies any comments added by the lab developer in the form of strings.                                                                                                      |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *status*                | Returns the string specifying if the lab is hosted or not.                                                                                                                     |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_src_avail*          | When set to either true or false, this parameter indicates if the sources are available or not.                                                                                |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_deployed*           | This boolean parameter indicates if the lab is deployed or not.                                                                                                                |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_content_avail*      | This boolean parameter indicates if the content of the lab is present on the hosted url.                                                                                       |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_simulation*         | Indicates a lab is not a simulation lab, if set to false.                                                                                                                      |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_web_2_compliant*    | When set to either true or false, this parameter indicates if the lab is web 2.0 compliant or not.                                                                             |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_auto_hostable*      | This parameter, when set to true or false, indicates if the lab is auto hostable.                                                                                              |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_phase_2_lab*        | This boolean parameter enhances the fact if the lab is selected for Phase 2 process.                                                                                           |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
+
+***** Example Request
+ Type the URL:
+#+BEGIN_EXAMPLE
+/labs
+#+END_EXAMPLE
+
+***** Example Result
+ 
+#+BEGIN_EXAMPLE
+[{"discipline": {"dnc": null, "id": 1, "name": "cse"}, "hosted_url":
+"http://virtual-labs.ac.in/labs/cse01/", "id": 2, "institute":
+{"coordinator": null, "id": 1, "integration_coordinator": null,
+"name": "IIIT"}, "integration_level": 5, "is_auto_hostable": true,
+"is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true,
+"is_simulation": true, "is_src_avail": true, "is_web_2_compliant":
+false, "lab_id": "cse01", "name": "Data Structures",
+"number_of_experiments": 9, "remarks": "Completed", "repo_url":
+"https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "ds",
+"status": "Hosted", "type_of_lab": ""}, {"discipline": {"dnc": null,
+"id": 1, "name": "cse"}, "hosted_url":
+"http://virtual-labs.ac.in/labs/cse01/", "id": 3, "institute":
+{"coordinator": null, "id": 1, "integration_coordinator": null,
+"name": "IIIT"}, "i==ntegration_level": 5, "is_auto_hostable": true,
+"is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true,
+"is_simulation": true, "is_src_avail": true, "is_web_2_compliant":
+false, "lab_id": "cse02", "name": "Computer Programming",
+"number_of_experiments": 9, "remarks": "Completed", "repo_url":
+"https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "cp",
+"status": "Hosted", "type_of_lab": ""}]
+#+END_EXAMPLE
+
+
+- *Query String* - Search labs by some specific parameters
+
+***** Example Request
+ Type the URL:
+#+BEGIN_EXAMPLE
+/labs?fields=name&fields=integration_level&fields=repo_url
+#+END_EXAMPLE
+
+***** Example Result
+
+#+BEGIN_EXAMPLE
+[{"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}]
+#+END_EXAMPLE
+
+
+- *POST* - Corresponds to adding a new lab and related information in the database
+***** Example Request
+#+BEGIN_EXAMPLE
+json =  {
+    "lab_id": "cse02",
+    "name": "Computer Programming",
+    "slug": "cp",
+    "institute_id": 1,
+    "discipline_id": 1,
+    "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new",
+    "hosted_url": "http://virtual-labs.ac.in/labs/cse01/",
+    "number_of_experiments": 9,
+    "integration_level": 5,
+    "type_of_lab": "",
+    "remarks": "Completed",
+    "status": "Hosted",
+    "is_src_avail": True,
+    "is_deployed": True,
+    "is_content_avail": True,
+    "is_simulation": True,
+    "is_web_2_compliant": False,
+    "is_auto_hostable": True,
+    "is_phase_2_lab": True
+}
+#+END_EXAMPLE
+
+***** Example Result
+
+#+BEGIN_EXAMPLE
+u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }, \n  "hosted_url": "http://virtual-labs.ac.in/labs/cse01/", \n  "id": 4, \n  "institute": {\n    "coordinator": null, \n    "id": 1, \n    "integration_coordinator": null, \n    "name": "IIIT"\n  }, \n  "integration_level": 5, \n  "is_auto_hostable": true, \n  "is_content_avail": true, \n  "is_deployed": true, \n  "is_phase_2_lab": true, \n  "is_simulation": true, \n  "is_src_avail": true, \n  "is_web_2_compliant": false, \n  "lab_id": "cse01", \n  "name": "Data Structures", \n  "number_of_experiments": 9, \n  "remarks": "Completed", \n  "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new", \n  "slug": "ds", \n  "status": "Hosted", \n  "type_of_lab": ""\n}'
+#+END_EXAMPLE
+
+
+**** /institutes
+***** Resource URL
+#+BEGIN_EXAMPLE
+/institutes
+#+END_EXAMPLE
+
+- *GET* - Corresponds to retrieving all institutes from database 
+
+***** Parameters
+
+|-------------------------+-------------------------------------------------------------------|
+| coordinator             | Returns the name of the coordinator of that institute             |
+|-------------------------+-------------------------------------------------------------------|
+| integration_coordinator | Returns the name of the integration coordinator of that institute |
+|-------------------------+-------------------------------------------------------------------|
+| name                    | Returns the name of the institute                                 |
+|-------------------------+-------------------------------------------------------------------|
+
+***** Example Request
+ Type the URL:
+#+BEGIN_EXAMPLE
+/institutes
+#+END_EXAMPLE
+
+***** Example Result
+#+BEGIN_EXAMPLE
+[{"coordinator": null, "integration_coordinator": null, "name": "IIIT"}]
+#+END_EXAMPLE
+
+- *POST* - Corresponds to adding a new institute in the database
+***** Example Request
+#+BEGIN_EXAMPLE
+json = { "name": "IIT-R" }
+#+END_EXAMPLE
+
+***** Example Result
+#+BEGIN_EXAMPLE
+u'{\n  "coordinator": null, \n  "integration_coordinator": null, \n  "name": "IIT-R"\n}'
+#+END_EXAMPLE
+
+
+**** /disciplines
+***** Resource URL
+#+BEGIN_EXAMPLE
+/disciplines
+#+END_EXAMPLE
+
+- *GET* - Corresponds to retrieving all disciplines from database 
+***** Parameters
+|------+---------------------------------------------------------|
+| dnc  | Returns the name of the dnc for that discipline         |
+|------+---------------------------------------------------------|
+| name | Returns the name of the discipline to which lab belongs |
+|------+---------------------------------------------------------|
+
+
+***** Example Request
+ Type the URL:
+#+BEGIN_EXAMPLE
+/disciplines
+#+END_EXAMPLE
+
+***** Example Result
+#+BEGIN_EXAMPLE
+[{"dnc": null, "name": "cse"}, {"dnc": null, "name": "mech"}]
+#+END_EXAMPLE
+
+- *POST* - Corresponds to adding a new institute in the database
+***** Example Request
+#+BEGIN_EXAMPLE
+json = { "name": "ece", "dnc": "foo foo@gmail.com" }
+#+END_EXAMPLE
+
+***** Example Result
+#+BEGIN_EXAMPLE
+u'{\n  "dnc": "foo foo@gmail.com", \n  "name": "ece"\n}'
+#+END_EXAMPLE
+
+
+**** /technologies
+***** Resource URL
+#+BEGIN_EXAMPLE
+/technologies
+#+END_EXAMPLE
+
+- *GET* - Corresponds to retrieving all technologies used by labs from database 
+***** Parameters
+
+
+***** Example Request
+ Type the URL:
+#+BEGIN_EXAMPLE
+/technologies
+#+END_EXAMPLE
+
+***** Example Result
+#+BEGIN_EXAMPLE
+[{"foss": false, "name": "Java"}]
+#+END_EXAMPLE
+
+- *POST* - Corresponds to adding a new institute in the database
+***** Example Request
+#+BEGIN_EXAMPLE
+json = { "name": "Java", "foss": "false" }
+#+END_EXAMPLE
+
+***** Example Result
+#+BEGIN_EXAMPLE
+u'{\n  "foss": false, \n  "name": "Java"\n}'
+#+END_EXAMPLE
