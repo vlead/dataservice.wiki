@@ -185,18 +185,18 @@ Type the URl
 /labs/<int:id>
 #+END_EXAMPLE
 
- ***** EXAMPLE RESULT
+ ***** Example Result
  #+BEGIN_EXAMPLE
 
  #+END_EXAMPLE
 
  - *PUT*
- ***** EXAMPLE REQUEST
+ ***** Example Request
  #+BEGIN_EXAMPLE
 
  #+END_EXAMPLE
 
- ***** EXAMPLE RESULT
+ ***** Example Result
  #+BEGIN_EXAMPLE
 
  #+END_EXAMPLE
@@ -210,13 +210,13 @@ Type the URl
 ***** Parameters
 
  - *GET* -
- ***** EXAMPLE REQUEST
+ ***** Example Request
 Type the URL:
  #+BEGIN_EXAMPLE
 /labs/<int:id>/<param>
  #+END_EXAMPLE
  
- ***** EXAMPLE RESULT
+ ***** Example Result
  #+BEGIN_EXAMPLE
 
  #+END_EXAMPLE
@@ -230,13 +230,13 @@ Type the URL:
 ***** Parameters
 
 - *GET*
-***** EXAMPLE REQUEST
+***** Example Request
  Type the URL:
 #+BEGIN_EXAMPLE
 /labs/disciplines/<disc_name>
 #+END_EXAMPLE
 
-***** EXAMPLE RESULT
+***** Example Result
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
@@ -252,12 +252,12 @@ Type the URL:
 
 - *GET*
  Type the URL:
-***** EXAMPLE REQUEST
+***** Example Request
 #+BEGIN_EXAMPLE
 /labs/institutes/<inst_name>
 #+END_EXAMPLE
 
-***** EXAMPLE RESULT
+***** Example Result
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
@@ -273,13 +273,13 @@ Type the URL:
 ***** Parameters
 
 - *GET*
-***** EXAMPLE REQUEST
+***** Example Request
  Type the URL:
 #+BEGIN_EXAMPLE
 /labs/institutes/<inst_name>/disciplines/<disc_name>
 #+END_EXAMPLE
 
-***** EXAMPLE RESULT
+***** Example Result
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
@@ -335,12 +335,12 @@ u'{\n  "coordinator": null, \n  "integration_coordinator": null, \n  "name": "II
 ***** Parameters
 
 - *PUT*
-***** EXAMPLE REQUEST
+***** Example Request
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
 
-***** EXAMPLE RESULT
+***** Example Result
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
@@ -355,13 +355,13 @@ u'{\n  "coordinator": null, \n  "integration_coordinator": null, \n  "name": "II
 ***** Parameters
 
 - *GET*
-***** EXAMPLE REQUEST
+***** Example Request
  Type the URL:
 #+BEGIN_EXAMPLE
 /institutes/<inst_name>/developers
 #+END_EXAMPLE
 
-***** EXAMPLE RESULT
+***** Example Result
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
@@ -414,12 +414,12 @@ u'{\n  "dnc": "foo foo@gmail.com", \n  "name": "ece"\n}'
 ***** Parameters
 
 - *PUT*
-***** EXAMPLE REQUEST
+***** Example Request
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
 
-***** EXAMPLE RESULT
+***** Example Result
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
@@ -459,7 +459,6 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 #+END_EXAMPLE
 
 
-
 **** /technologies/<int:id> 
 ***** Resource URL
 #+BEGIN_EXAMPLE
@@ -469,12 +468,12 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 ***** Parameters
 
 - *PUT*
-***** EXAMPLE REQUEST
+***** Example Request
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
 
-***** EXAMPLE RESULT
+***** Example Result
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
@@ -489,24 +488,24 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 ***** Parameters
 
 - *GET*
-***** EXAMPLE REQUEST
+***** Example Request
  Type the URL:
 #+BEGIN_EXAMPLE
 /developers
 #+END_EXAMPLE
 
-***** EXAMPLE RESULT
+***** Example Result
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
 
 - *POST*
-***** EXAMPLE REQUEST
+***** Example Request
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
 
-***** EXAMPLE RESULT
+***** Example Result
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
@@ -521,12 +520,12 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 ***** Parameters
 
 - *PUT*
-***** EXAMPLE REQUEST
+***** Example Request
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
 
-***** EXAMPLE RESULT
+***** Example Result
 #+BEGIN_EXAMPLE
 
 #+END_EXAMPLE
