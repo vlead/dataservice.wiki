@@ -1,1 +1,1 @@
-Welcome to the dataservices wiki!
+Welcome to the dataservice wiki!
