@@ -24,11 +24,21 @@
 *** Resources
 Following is the list of current REST APIs provided by dataservice:
 - /labs [GET, POST]
-- /labs/<int:id> [GET]
-- /labs/<int:id>/<param> [GET]
+- /labs/<int:id> [GET, PUT]
+- /labs/<int:id>/<param> [GET]  toask: POST ??
+- /labs/disciplines/<disc_name> [GET]
+- /labs/institutes/<inst_name> [GET]
+- /labs/institutes/<inst_name>/disciplines/<disc_name> [GET]
 - /institutes [GET, POST]
+- /institutes/<int:id> [PUT]
+- /institutes/<inst_name>/developers [GET]
 - /disciplines [GET, POST]
+- /disciplines/<int:id> [PUT]
 - /technologies [GET, POST]
+- /technologies/<int:id> [PUT]
+- /developers [GET, POST]
+- /developers/<int:id> [PUT]
+- /search [GET]
 
 **** /labs
 ***** Resource URL
@@ -36,8 +46,6 @@ Following is the list of current REST APIs provided by dataservice:
 /labs
 #+END_EXAMPLE
 
- - *GET* - Corresponds to retrieving all labs from database 
- 
 ***** Parameters
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *lab_id*                | This parameter lists the id of a lab. *Example Value:* cse02                                                                                                                   |
@@ -79,7 +87,8 @@ Following is the list of current REST APIs provided by dataservice:
 | *is_phase_2_lab*        | This boolean parameter enhances the fact if the lab is selected for Phase 2 process.                                                                                           |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
-
+ - *GET* - Corresponds to retrieving all labs from database 
+ 
 ***** Example Request
  Type the URL:
 #+BEGIN_EXAMPLE
@@ -160,13 +169,127 @@ u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }
 #+END_EXAMPLE
 
 
+**** /labs/<int:id>
+***** Resource URL
+#+BEGIN_EXAMPLE
+/labs/<int:id>
+#+END_EXAMPLE
+
+***** Parameters
+ 
+
+- *GET*
+ ***** Example Request
+Type the URl 
+#+BEGIN_EXAMPLE
+/labs/<int:id>
+#+END_EXAMPLE
+
+ ***** EXAMPLE RESULT
+ #+BEGIN_EXAMPLE
+
+ #+END_EXAMPLE
+
+ - *PUT*
+ ***** EXAMPLE REQUEST
+ #+BEGIN_EXAMPLE
+
+ #+END_EXAMPLE
+
+ ***** EXAMPLE RESULT
+ #+BEGIN_EXAMPLE
+
+ #+END_EXAMPLE
+
+**** /labs/<int:id>/<param> 
+***** Resource URL
+#+BEGIN_EXAMPLE
+/labs/<int:id>/<param> 
+#+END_EXAMPLE
+
+***** Parameters
+
+ - *GET* -
+ ***** EXAMPLE REQUEST
+Type the URL:
+ #+BEGIN_EXAMPLE
+/labs/<int:id>/<param>
+ #+END_EXAMPLE
+ 
+ ***** EXAMPLE RESULT
+ #+BEGIN_EXAMPLE
+
+ #+END_EXAMPLE
+
+**** /labs/disciplines/<disc_name>
+***** Resource URL
+#+BEGIN_EXAMPLE
+/labs/disciplines/<disc_name>
+#+END_EXAMPLE
+
+***** Parameters
+
+- *GET*
+***** EXAMPLE REQUEST
+ Type the URL:
+#+BEGIN_EXAMPLE
+/labs/disciplines/<disc_name>
+#+END_EXAMPLE
+
+***** EXAMPLE RESULT
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+
+**** /labs/institutes/<inst_name>
+***** Resource URL
+#+BEGIN_EXAMPLE
+/labs/institutes/<inst_name>
+#+END_EXAMPLE
+
+***** Parameters
+
+- *GET*
+ Type the URL:
+***** EXAMPLE REQUEST
+#+BEGIN_EXAMPLE
+/labs/institutes/<inst_name>
+#+END_EXAMPLE
+
+***** EXAMPLE RESULT
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+
+
+**** /labs/institutes/<inst_name>/disciplines/<disc_name>
+***** Resource URL
+#+BEGIN_EXAMPLE
+/labs/institutes/<inst_name>/disciplines/<disc_name>
+#+END_EXAMPLE
+
+***** Parameters
+
+- *GET*
+***** EXAMPLE REQUEST
+ Type the URL:
+#+BEGIN_EXAMPLE
+/labs/institutes/<inst_name>/disciplines/<disc_name>
+#+END_EXAMPLE
+
+***** EXAMPLE RESULT
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+
 **** /institutes
 ***** Resource URL
 #+BEGIN_EXAMPLE
 /institutes
 #+END_EXAMPLE
-
-- *GET* - Corresponds to retrieving all institutes from database 
 
 ***** Parameters
 
@@ -177,6 +300,8 @@ u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }
 |-------------------------+-------------------------------------------------------------------|
 | name                    | Returns the name of the institute                                 |
 |-------------------------+-------------------------------------------------------------------|
+
+- *GET* - Corresponds to retrieving all institutes from database 
 
 ***** Example Request
  Type the URL:
@@ -201,13 +326,53 @@ u'{\n  "coordinator": null, \n  "integration_coordinator": null, \n  "name": "II
 #+END_EXAMPLE
 
 
+**** /institutes/<int:id>
+***** Resource URL
+#+BEGIN_EXAMPLE
+/institutes/<int:id>
+#+END_EXAMPLE
+
+***** Parameters
+
+- *PUT*
+***** EXAMPLE REQUEST
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+***** EXAMPLE RESULT
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+
+**** /institutes/<inst_name>/developers
+***** Resource URL
+#+BEGIN_EXAMPLE
+/institutes/<inst_name>/developers
+#+END_EXAMPLE
+
+***** Parameters
+
+- *GET*
+***** EXAMPLE REQUEST
+ Type the URL:
+#+BEGIN_EXAMPLE
+/institutes/<inst_name>/developers
+#+END_EXAMPLE
+
+***** EXAMPLE RESULT
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+
 **** /disciplines
 ***** Resource URL
 #+BEGIN_EXAMPLE
 /disciplines
 #+END_EXAMPLE
 
-- *GET* - Corresponds to retrieving all disciplines from database 
 ***** Parameters
 |------+---------------------------------------------------------|
 | dnc  | Returns the name of the dnc for that discipline         |
@@ -215,6 +380,7 @@ u'{\n  "coordinator": null, \n  "integration_coordinator": null, \n  "name": "II
 | name | Returns the name of the discipline to which lab belongs |
 |------+---------------------------------------------------------|
 
+- *GET* - Corresponds to retrieving all disciplines from database 
 
 ***** Example Request
  Type the URL:
@@ -239,15 +405,36 @@ u'{\n  "dnc": "foo foo@gmail.com", \n  "name": "ece"\n}'
 #+END_EXAMPLE
 
 
+**** /disciplines/<int:id>' 
+***** Resource URL
+#+BEGIN_EXAMPLE
+/disciplines/<int:id>'
+#+END_EXAMPLE
+
+***** Parameters
+
+- *PUT*
+***** EXAMPLE REQUEST
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+***** EXAMPLE RESULT
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+
 **** /technologies
 ***** Resource URL
 #+BEGIN_EXAMPLE
 /technologies
 #+END_EXAMPLE
 
-- *GET* - Corresponds to retrieving all technologies used by labs from database 
 ***** Parameters
 
+
+- *GET* - Corresponds to retrieving all technologies used by labs from database 
 
 ***** Example Request
  Type the URL:
@@ -269,4 +456,77 @@ json = { "name": "Java", "foss": "false" }
 ***** Example Result
 #+BEGIN_EXAMPLE
 u'{\n  "foss": false, \n  "name": "Java"\n}'
+#+END_EXAMPLE
+
+
+
+**** /technologies/<int:id> 
+***** Resource URL
+#+BEGIN_EXAMPLE
+/technologies/<int:id>
+#+END_EXAMPLE
+
+***** Parameters
+
+- *PUT*
+***** EXAMPLE REQUEST
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+***** EXAMPLE RESULT
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+
+**** /developers 
+***** Resource URL
+#+BEGIN_EXAMPLE
+/developers
+#+END_EXAMPLE
+
+***** Parameters
+
+- *GET*
+***** EXAMPLE REQUEST
+ Type the URL:
+#+BEGIN_EXAMPLE
+/developers
+#+END_EXAMPLE
+
+***** EXAMPLE RESULT
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+- *POST*
+***** EXAMPLE REQUEST
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+***** EXAMPLE RESULT
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+
+**** /developers/<int:id> 
+***** Resource URL
+#+BEGIN_EXAMPLE
+/developers/<int:id>
+#+END_EXAMPLE
+
+***** Parameters
+
+- *PUT*
+***** EXAMPLE REQUEST
+#+BEGIN_EXAMPLE
+
+#+END_EXAMPLE
+
+***** EXAMPLE RESULT
+#+BEGIN_EXAMPLE
+
 #+END_EXAMPLE
