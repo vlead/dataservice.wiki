@@ -84,7 +84,7 @@ Following is the list of current REST APIs provided by dataservice:
 | *is_phase_2_lab*        | This boolean parameter enhances the fact if the lab is selected for Phase 2 process.                                                                                           |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
-- *GET* - Corresponds to retrieving all labs from database 
+- *GET* 
  + Example Request
   #+BEGIN_EXAMPLE
   /labs
@@ -158,7 +158,7 @@ Following is the list of current REST APIs provided by dataservice:
  #+END_EXAMPLE
 
 
-- *POST* - Corresponds to adding a new lab and related information in the database
+- *POST* 
  + Example Request
   #+BEGIN_EXAMPLE
  json =  {
@@ -248,12 +248,25 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
  - *PUT*
   + Example Request
     #+BEGIN_EXAMPLE
-
- #+END_EXAMPLE
+     payload = {"name":"madhavi"}
+    #+END_EXAMPLE
 
   + Example Result
     #+BEGIN_EXAMPLE
-
+    u'{\n "discipline": {\n "dnc": "sripathi", \n "id": 1, \n "name":
+ "sripathi"\n }, \n "hosted_url":
+ "http://virtual-labs.ac.in/labs/cse01/", \n "id": 1, \n "institute":
+ {\n "coordinator": "Prof. Krishnashree Achuthan
+ <krishna@amrita.edu>", \n "id": 1, \n "integration_coordinator":
+ "Prof. Shyam Diwakar <shyam.diwakar@gmail.com>", \n "name":
+ "sripathi"\n }, \n "integration_level": 5, \n "is_auto_hostable":
+ true, \n "is_content_avail": true, \n "is_deployed": true, \n
+ "is_phase_2_lab": true, \n "is_simulation": true, \n "is_src_avail":
+ true, \n "is_web_2_compliant": false, \n "lab_id": "cse01", \n
+ "name": "madhavi", \n "number_of_experiments": 9, \n "remarks":
+ "Completed", \n "repo_url":
+ "https://bitbucket.org/virtual-labs/cse01-ds_new", \n "slug": "ds",
+ \n "status": "Hosted", \n "type_of_lab": ""\n}'
     #+END_EXAMPLE
 
 **** /labs/<int:id>/<param> 
@@ -347,7 +360,16 @@ false, "lab_id": "ece04", "name": "electronics",
 
  + Example Result
    #+BEGIN_EXAMPLE
-[{"discipline": {"dnc": null, "id": 1, "name": "cse"}, "hosted_url": "http://virtual-labs.ac.in/labs/cse01/", "id": 1, "institute": {"coordinator": null, "id": 1, "integration_coordinator": null, "name": "IIIT-H"}, "integration_level": 5, "is_auto_hostable": true, "is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true, "is_simulation": true, "is_src_avail": true, "is_web_2_compliant": false, "lab_id": "ece04", "name": "electronics", "number_of_experiments": 9, "remarks": "Completed", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "ec", "status": "Hosted", "type_of_lab": ""}]
+[{"discipline": {"dnc": null, "id": 1, "name": "cse"}, "hosted_url":
+"http://virtual-labs.ac.in/labs/cse01/", "id": 1, "institute":
+{"coordinator": null, "id": 1, "integration_coordinator": null,
+"name": "IIIT-H"}, "integration_level": 5, "is_auto_hostable": true,
+"is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true,
+"is_simulation": true, "is_src_avail": true, "is_web_2_compliant":
+false, "lab_id": "ece04", "name": "electronics",
+"number_of_experiments": 9, "remarks": "Completed", "repo_url":
+"https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "ec",
+"status": "Hosted", "type_of_lab": ""}]
   #+END_EXAMPLE
 
 
@@ -372,7 +394,8 @@ false, "lab_id": "ece04", "name": "electronics",
 
  + Example Result
    #+BEGIN_EXAMPLE
-[{"coordinator": null, "integration_coordinator": null, "name": "IIIT"}]
+  [{"coordinator": null, "integration_coordinator": null, "name":
+"IIIT"}]
    #+END_EXAMPLE
 
 - *POST* - Corresponds to adding a new institute in the database
@@ -383,7 +406,8 @@ false, "lab_id": "ece04", "name": "electronics",
 
  + Example Result
    #+BEGIN_EXAMPLE
-u'{\n  "coordinator": null, \n  "integration_coordinator": null, \n  "name": "IIT-R"\n}'
+  u'{\n "coordinator": null, \n "integration_coordinator": null, \n
+"name": "IIT-R"\n}'
   #+END_EXAMPLE
 
 
@@ -527,12 +551,17 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 - *POST*
  + Example Request
   #+BEGIN_EXAMPLE
-
+  data = {
+ "email_id":"madhavi@vlabs.ac.in",
+ "name":"Madhavi",
+ "institute_id":1
+}
   #+END_EXAMPLE
 
  + Example Result
   #+BEGIN_EXAMPLE
-
+  u'{\n "email_id": "madhavi@vlabs.ac.in", \n "id": 6, \n "name":
+  "Madhavi"\n}'
   #+END_EXAMPLE
 
 
