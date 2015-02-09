@@ -269,7 +269,8 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
  \n "status": "Hosted", \n "type_of_lab": ""\n}'
     #+END_EXAMPLE
 
-**** /labs/<int:id>/<param> 
+**** /labs//<int:id>/<param> 
+
 - Parameters
 |------+---------------------------------------------------------|
 | Name | Description                                             |
