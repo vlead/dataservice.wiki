@@ -527,7 +527,7 @@ u'{\n  "dnc": "foo foo@gmail.com", \n  "name": "ece"\n}'
   #+END_SRC
 
 
-**** /disciplines/<int:id>' 
+**** /disciplines/<int:id>
 - Parameters
 
 - *PUT*
