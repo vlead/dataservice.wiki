@@ -417,12 +417,13 @@ false, "lab_id": "ece04", "name": "electronics",
 - *PUT*
  + Example Request
    #+BEGIN_EXAMPLE
-
+   data = { "name":"IIT-K"}
    #+END_EXAMPLE
 
  + Example Result
   #+BEGIN_EXAMPLE
-
+   u'{\n "coordinator": null,\n "integration_coordinator": null,\n
+"name": "IIT-K"\n}'
   #+END_EXAMPLE
 
 
@@ -480,12 +481,12 @@ u'{\n  "dnc": "foo foo@gmail.com", \n  "name": "ece"\n}'
 - *PUT*
  + Example Request
   #+BEGIN_EXAMPLE
-
+  data = { "dnc":"foo"}
   #+END_EXAMPLE
 
  + Example Result
    #+BEGIN_EXAMPLE
-
+   u'{\n  "dnc": "foo",\n  "name": "cse"\n}'
    #+END_EXAMPLE
 
 
@@ -523,12 +524,12 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 - *PUT*
  + Example Request
   #+BEGIN_EXAMPLE
-
+  data = {"name":"Flash"}
   #+END_EXAMPLE
 
  + Example Result
   #+BEGIN_EXAMPLE
-
+   u'{\n  "foss": false, \n  "name": "Flash"\n}'
   #+END_EXAMPLE
 
 
@@ -571,10 +572,12 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 - *PUT*
  + Example Request
   #+BEGIN_EXAMPLE
-
+  data = { "email_id":"soujanya@vlabs.ac.in"}
   #+END_EXAMPLE
 
  + Example Result
   #+BEGIN_EXAMPLE
+  u'{\n "email_id": "soujanya@vlabs.ac.in",\n "id": 3,\n "name":
+"Soujanya"\n}'
 
   #+END_EXAMPLE
