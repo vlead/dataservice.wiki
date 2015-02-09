@@ -40,14 +40,14 @@ Following is the list of current REST APIs provided by dataservice:
 - /developers/<int:id> [PUT]
 - /search [GET]
 
-**** =/labs=
+**** /labs
 - Resource URL
-#+BEGIN_EXAMPLE
-/labs
-#+END_EXAMPLE
+ #+BEGIN_EXAMPLE
+ /labs
+ #+END_EXAMPLE
 
 - Parameters
-|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+ |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Name                    | Description                                                                                                                                                                    |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *lab_id*                | This parameter lists the id of a lab. *Example Value:* cse02                                                                                                                   |
@@ -131,14 +131,14 @@ Following is the list of current REST APIs provided by dataservice:
 
  + Example Result
 
- #+BEGIN_EXAMPLE
+  #+BEGIN_EXAMPLE
  [{"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}]
-#+END_EXAMPLE
+ #+END_EXAMPLE
 
 
 - *POST* - Corresponds to adding a new lab and related information in the database
  + Example Request
- #+BEGIN_EXAMPLE
+  #+BEGIN_EXAMPLE
  json =  {
     "lab_id": "cse02",
     "name": "Computer Programming",
@@ -160,33 +160,33 @@ Following is the list of current REST APIs provided by dataservice:
     "is_auto_hostable": True,
     "is_phase_2_lab": True
 }
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
  + Example Result
 
-#+BEGIN_EXAMPLE
+  #+BEGIN_EXAMPLE
 u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }, \n  "hosted_url": "http://virtual-labs.ac.in/labs/cse01/", \n  "id": 4, \n  "institute": {\n    "coordinator": null, \n    "id": 1, \n    "integration_coordinator": null, \n    "name": "IIIT"\n  }, \n  "integration_level": 5, \n  "is_auto_hostable": true, \n  "is_content_avail": true, \n  "is_deployed": true, \n  "is_phase_2_lab": true, \n  "is_simulation": true, \n  "is_src_avail": true, \n  "is_web_2_compliant": false, \n  "lab_id": "cse01", \n  "name": "Data Structures", \n  "number_of_experiments": 9, \n  "remarks": "Completed", \n  "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new", \n  "slug": "ds", \n  "status": "Hosted", \n  "type_of_lab": ""\n}'
 #+END_EXAMPLE
 
 
 **** /labs/<int:id>
-***** Resource URL
-#+BEGIN_EXAMPLE
-/labs/<int:id>
-#+END_EXAMPLE
+- Resource URL
+ #+BEGIN_EXAMPLE
+ /labs/<int:id>
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 - *GET* - 
-***** Example Request
-Type the URl 
-#+BEGIN_EXAMPLE
-/labs/1
-#+END_EXAMPLE
+ + Example Request
+  Type the URl 
+   #+BEGIN_EXAMPLE
+   /labs/1 
+   #+END_EXAMPLE
 
-***** Example Result
- #+BEGIN_EXAMPLE
-{
+ + Example Result
+  #+BEGIN_EXAMPLE
+  {
   "discipline": {
     "dnc": null,
     "id": 1,
@@ -220,33 +220,33 @@ Type the URl
  #+END_EXAMPLE
 
  - *PUT*
- ***** Example Request
- #+BEGIN_EXAMPLE
+  + Example Request
+    #+BEGIN_EXAMPLE
 
  #+END_EXAMPLE
 
- ***** Example Result
- #+BEGIN_EXAMPLE
+  + Example Result
+    #+BEGIN_EXAMPLE
 
- #+END_EXAMPLE
+    #+END_EXAMPLE
 
 **** /labs/<int:id>/<param> 
-***** Resource URL
-#+BEGIN_EXAMPLE
-/labs/<int:id>/<param> 
-#+END_EXAMPLE
+- Resource URL
+ #+BEGIN_EXAMPLE
+ /labs/<int:id>/<param> 
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 - *GET* -
-***** Example Request
-Type the URL:
- #+BEGIN_EXAMPLE
-/labs/1/discipline
- #+END_EXAMPLE
+ + Example Request
+  Type the URL:
+   #+BEGIN_EXAMPLE
+   /labs/1/discipline
+   #+END_EXAMPLE
  
-***** Example Result
- #+BEGIN_EXAMPLE
+ + Example Result
+   #+BEGIN_EXAMPLE
 {
   "discipline": {
     "dnc": null,
@@ -254,79 +254,79 @@ Type the URL:
     "name": "cse"
   }
 }
- #+END_EXAMPLE
+   #+END_EXAMPLE
 
 **** /labs/disciplines/<disc_name>
-***** Resource URL
-#+BEGIN_EXAMPLE
-/labs/disciplines/<disc_name>
-#+END_EXAMPLE
+- Resource URL
+  #+BEGIN_EXAMPLE
+  /labs/disciplines/<disc_name>
+  #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 - *GET*
-***** Example Request
- Type the URL:
-#+BEGIN_EXAMPLE
-/labs/disciplines/ece
-#+END_EXAMPLE
+ + Example Request
+  Type the URL:
+   #+BEGIN_EXAMPLE
+    /labs/disciplines/ece
+    #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+   #+BEGIN_EXAMPLE
 [{"discipline": {"dnc": null, "id": 2, "name": "ece"}, "hosted_url": "http://virtual-labs.ac.in/labs/cse01/", "id": 2, "institute": {"coordinator": null, "id": 2, "integration_coordinator": null, "name": "IIT-D"}, "integration_level": 5, "is_auto_hostable": true, "is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true, "is_simulation": true, "is_src_avail": true, "is_web_2_compliant": false, "lab_id": "ece04", "name": "electronics", "number_of_experiments": 9, "remarks": "Completed", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "ec", "status": "Hosted", "type_of_lab": ""}, {"discipline": {"dnc": null, "id": 2, "name": "ece"}, "hosted_url": "http://virtual-labs.ac.in/labs/cse01/", "id": 3, "institute": {"coordinator": null, "id": 3, "integration_coordinator": null, "name": "IIT-R"}, "integration_level": 5, "is_auto_hostable": true, "is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true, "is_simulation": true, "is_src_avail": true, "is_web_2_compliant": false, "lab_id": "ece04", "name": "electronics", "number_of_experiments": 9, "remarks": "Completed", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "ec", "status": "Hosted", "type_of_lab": ""}]
-#+END_EXAMPLE
+ #+END_EXAMPLE
 
 
 **** /labs/institutes/<inst_name>
-***** Resource URL
-#+BEGIN_EXAMPLE
-/labs/institutes/<inst_name>
-#+END_EXAMPLE
+- Resource URL
+ #+BEGIN_EXAMPLE
+ /labs/institutes/<inst_name>
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 - *GET*
- Type the URL:
-***** Example Request
-#+BEGIN_EXAMPLE
-/labs/institutes/IIIT-H
-#+END_EXAMPLE
+ + Example Request
+  Type the URL:
+   #+BEGIN_EXAMPLE
+   /labs/institutes/IIIT-H
+   #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+  #+BEGIN_EXAMPLE
 [{"discipline": {"dnc": null, "id": 1, "name": "cse"}, "hosted_url": "http://virtual-labs.ac.in/labs/cse01/", "id": 1, "institute": {"coordinator": null, "id": 1, "integration_coordinator": null, "name": "IIIT-H"}, "integration_level": 5, "is_auto_hostable": true, "is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true, "is_simulation": true, "is_src_avail": true, "is_web_2_compliant": false, "lab_id": "ece04", "name": "electronics", "number_of_experiments": 9, "remarks": "Completed", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "ec", "status": "Hosted", "type_of_lab": ""}]
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
 
 
 **** /labs/institutes/<inst_name>/disciplines/<disc_name>
-***** Resource URL
-#+BEGIN_EXAMPLE
-/labs/institutes/<inst_name>/disciplines/<disc_name>
-#+END_EXAMPLE
+- Resource URL
+ #+BEGIN_EXAMPLE
+ /labs/institutes/<inst_name>/disciplines/<disc_name>
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 - *GET*
-***** Example Request
- Type the URL:
-#+BEGIN_EXAMPLE
-/labs/institutes/IIIT-H/disciplines/cse
-#+END_EXAMPLE
+ + Example Request
+  Type the URL:
+   #+BEGIN_EXAMPLE
+   /labs/institutes/IIIT-H/disciplines/cse
+   #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+  + Example Result
+    #+BEGIN_EXAMPLE
 [{"discipline": {"dnc": null, "id": 1, "name": "cse"}, "hosted_url": "http://virtual-labs.ac.in/labs/cse01/", "id": 1, "institute": {"coordinator": null, "id": 1, "integration_coordinator": null, "name": "IIIT-H"}, "integration_level": 5, "is_auto_hostable": true, "is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true, "is_simulation": true, "is_src_avail": true, "is_web_2_compliant": false, "lab_id": "ece04", "name": "electronics", "number_of_experiments": 9, "remarks": "Completed", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "ec", "status": "Hosted", "type_of_lab": ""}]
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
 
 **** /institutes
-***** Resource URL
-#+BEGIN_EXAMPLE
-/institutes
-#+END_EXAMPLE
+- Resource URL
+ #+BEGIN_EXAMPLE
+ /institutes
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 |-------------------------+-------------------------------------------------------------------|
 | coordinator             | Returns the name of the coordinator of that institute             |
@@ -338,77 +338,77 @@ Type the URL:
 
 - *GET* - Corresponds to retrieving all institutes from database 
 
-***** Example Request
- Type the URL:
-#+BEGIN_EXAMPLE
-/institutes
-#+END_EXAMPLE
+ + Example Request
+  Type the URL:
+   #+BEGIN_EXAMPLE
+   /institutes
+   #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+   #+BEGIN_EXAMPLE
 [{"coordinator": null, "integration_coordinator": null, "name": "IIIT"}]
-#+END_EXAMPLE
+   #+END_EXAMPLE
 
 - *POST* - Corresponds to adding a new institute in the database
-***** Example Request
-#+BEGIN_EXAMPLE
-json = { "name": "IIT-R" }
-#+END_EXAMPLE
+ + Example Request
+   #+BEGIN_EXAMPLE
+  json = { "name": "IIT-R" }
+   #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+   #+BEGIN_EXAMPLE
 u'{\n  "coordinator": null, \n  "integration_coordinator": null, \n  "name": "IIT-R"\n}'
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
 
 **** /institutes/<int:id>
-***** Resource URL
-#+BEGIN_EXAMPLE
-/institutes/<int:id>
-#+END_EXAMPLE
+- Resource URL
+ #+BEGIN_EXAMPLE
+ /institutes/<int:id>
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 - *PUT*
-***** Example Request
-#+BEGIN_EXAMPLE
+ + Example Request
+   #+BEGIN_EXAMPLE
 
-#+END_EXAMPLE
+   #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+  #+BEGIN_EXAMPLE
 
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
 
 **** /institutes/<inst_name>/developers
-***** Resource URL
-#+BEGIN_EXAMPLE
-/institutes/<inst_name>/developers
-#+END_EXAMPLE
+- Resource URL
+ #+BEGIN_EXAMPLE
+  /institutes/<inst_name>/developers
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 - *GET*
-***** Example Request
- Type the URL:
-#+BEGIN_EXAMPLE
-/institutes/IIIT-H/developers
-#+END_EXAMPLE
+ + Example Request
+  Type the URL:
+   #+BEGIN_EXAMPLE
+   /institutes/IIIT-H/developers
+   #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+   #+BEGIN_EXAMPLE
 [{"email_id": null, "id": 3, "name": "Soujanya"}]
-#+END_EXAMPLE
+   #+END_EXAMPLE
 
 
 **** /disciplines
-***** Resource URL
-#+BEGIN_EXAMPLE
-/disciplines
-#+END_EXAMPLE
+- Resource URL
+ #+BEGIN_EXAMPLE
+ /disciplines 
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 |------+---------------------------------------------------------|
 | dnc  | Returns the name of the dnc for that discipline         |
 |------+---------------------------------------------------------|
@@ -416,151 +416,150 @@ u'{\n  "coordinator": null, \n  "integration_coordinator": null, \n  "name": "II
 |------+---------------------------------------------------------|
 
 - *GET* - Corresponds to retrieving all disciplines from database 
+ + Example Request
+  Type the URL:
+   #+BEGIN_EXAMPLE
+   /disciplines
+   #+END_EXAMPLE
 
-***** Example Request
- Type the URL:
-#+BEGIN_EXAMPLE
-/disciplines
-#+END_EXAMPLE
-
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+   #+BEGIN_EXAMPLE
 [{"dnc": null, "name": "cse"}, {"dnc": null, "name": "mech"}]
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
 - *POST* - Corresponds to adding a new institute in the database
-***** Example Request
-#+BEGIN_EXAMPLE
+ + Example Request 
+  #+BEGIN_EXAMPLE
 json = { "name": "ece", "dnc": "foo foo@gmail.com" }
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+  #+BEGIN_EXAMPLE
 u'{\n  "dnc": "foo foo@gmail.com", \n  "name": "ece"\n}'
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
 
 **** /disciplines/<int:id>' 
-***** Resource URL
-#+BEGIN_EXAMPLE
-/disciplines/<int:id>'
-#+END_EXAMPLE
+- Resource URL
+  #+BEGIN_EXAMPLE
+ /disciplines/<int:id>'
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 - *PUT*
-***** Example Request
-#+BEGIN_EXAMPLE
+ + Example Request
+  #+BEGIN_EXAMPLE
 
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+   #+BEGIN_EXAMPLE
 
-#+END_EXAMPLE
+   #+END_EXAMPLE
 
 
 **** /technologies
-***** Resource URL
-#+BEGIN_EXAMPLE
-/technologies
-#+END_EXAMPLE
+- Resource URL
+ #+BEGIN_EXAMPLE
+ /technologies
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 
 - *GET* - Corresponds to retrieving all technologies used by labs from database 
 
-***** Example Request
- Type the URL:
-#+BEGIN_EXAMPLE
-/technologies
-#+END_EXAMPLE
+ + Example Request
+  Type the URL:
+   #+BEGIN_EXAMPLE
+   /technologies
+   #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+  #+BEGIN_EXAMPLE
 [{"foss": false, "name": "Java"}]
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
 - *POST* - Corresponds to adding a new institute in the database
-***** Example Request
-#+BEGIN_EXAMPLE
+ + Example Request
+  #+BEGIN_EXAMPLE
 json = { "name": "Java", "foss": "false" }
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+  #+BEGIN_EXAMPLE
 u'{\n  "foss": false, \n  "name": "Java"\n}'
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
 
 **** /technologies/<int:id> 
-***** Resource URL
-#+BEGIN_EXAMPLE
-/technologies/<int:id>
-#+END_EXAMPLE
+- Resource URL
+ #+BEGIN_EXAMPLE
+ /technologies/<int:id>
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 - *PUT*
-***** Example Request
-#+BEGIN_EXAMPLE
+ + Example Request
+  #+BEGIN_EXAMPLE
 
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+  #+BEGIN_EXAMPLE
 
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
 
 **** /developers 
-***** Resource URL
-#+BEGIN_EXAMPLE
-/developers
-#+END_EXAMPLE
+- Resource URL
+ #+BEGIN_EXAMPLE
+ /developers
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 - *GET*
-***** Example Request
- Type the URL:
-#+BEGIN_EXAMPLE
-/developers
-#+END_EXAMPLE
+ + Example Request
+  Type the URL:
+   #+BEGIN_EXAMPLE
+   /developers
+   #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+  #+BEGIN_EXAMPLE
 [{"email_id": null, "id": 1, "name": "soujanya"}, {"email_id": null, "id": 2, "name": "SomeName"}, {"email_id": null, "id": 3, "name": "Soujanya"}]
-#+END_EXAMPLE
+ #+END_EXAMPLE
 
 - *POST*
-***** Example Request
-#+BEGIN_EXAMPLE
+ + Example Request
+  #+BEGIN_EXAMPLE
 
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+  #+BEGIN_EXAMPLE
 
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
 
 **** /developers/<int:id> 
-***** Resource URL
-#+BEGIN_EXAMPLE
+- Resource URL
+ #+BEGIN_EXAMPLE
 /developers/<int:id>
-#+END_EXAMPLE
+ #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 
 - *PUT*
-***** Example Request
-#+BEGIN_EXAMPLE
+ + Example Request
+  #+BEGIN_EXAMPLE
 
-#+END_EXAMPLE
+  #+END_EXAMPLE
 
-***** Example Result
-#+BEGIN_EXAMPLE
+ + Example Result
+  #+BEGIN_EXAMPLE
 
-#+END_EXAMPLE
+  #+END_EXAMPLE
