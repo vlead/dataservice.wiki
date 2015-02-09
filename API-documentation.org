@@ -248,7 +248,7 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
  - *PUT*
   + Example Request
     #+BEGIN_EXAMPLE
-     payload = {"name":"madhavi"}
+     payload = {"name":"Computer programming"}
     #+END_EXAMPLE
 
   + Example Result
@@ -263,7 +263,7 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
  true, \n "is_content_avail": true, \n "is_deployed": true, \n
  "is_phase_2_lab": true, \n "is_simulation": true, \n "is_src_avail":
  true, \n "is_web_2_compliant": false, \n "lab_id": "cse01", \n
- "name": "madhavi", \n "number_of_experiments": 9, \n "remarks":
+ "name": "Computer Programming", \n "number_of_experiments": 9, \n "remarks":
  "Completed", \n "repo_url":
  "https://bitbucket.org/virtual-labs/cse01-ds_new", \n "slug": "ds",
  \n "status": "Hosted", \n "type_of_lab": ""\n}'
