@@ -40,7 +40,7 @@ Following is the list of current REST APIs provided by dataservice:
 - /developers/<int:id> [PUT]
 - /search [GET]
 
-**** /labs
+**** =/labs=
 ***** Resource URL
 #+BEGIN_EXAMPLE
 /labs
