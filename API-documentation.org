@@ -180,12 +180,42 @@ u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }
 ***** Example Request
 Type the URl 
 #+BEGIN_EXAMPLE
-/labs/<int:id>
+/labs/1
 #+END_EXAMPLE
 
- ***** Example Result
+***** Example Result
  #+BEGIN_EXAMPLE
-
+{
+  "discipline": {
+    "dnc": null,
+    "id": 1,
+    "name": "cse"
+  },
+  "hosted_url": "http://virtual-labs.ac.in/labs/cse01/",
+  "id": 1,
+  "institute": {
+    "coordinator": null,
+    "id": 1,
+    "integration_coordinator": null,
+    "name": "IIIT-H"
+  },
+  "integration_level": 5,
+  "is_auto_hostable": true,
+  "is_content_avail": true,
+  "is_deployed": true,
+  "is_phase_2_lab": true,
+  "is_simulation": true,
+  "is_src_avail": true,
+  "is_web_2_compliant": false,
+  "lab_id": "ece04",
+  "name": "electronics",
+  "number_of_experiments": 9,
+  "remarks": "Completed",
+  "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new",
+  "slug": "ec",
+  "status": "Hosted",
+  "type_of_lab": ""
+}
  #+END_EXAMPLE
 
  - *PUT*
@@ -207,16 +237,22 @@ Type the URl
 
 ***** Parameters
 
- - *GET* -
- ***** Example Request
+- *GET* -
+***** Example Request
 Type the URL:
  #+BEGIN_EXAMPLE
-/labs/<int:id>/<param>
+/labs/1/discipline
  #+END_EXAMPLE
  
- ***** Example Result
+***** Example Result
  #+BEGIN_EXAMPLE
-
+{
+  "discipline": {
+    "dnc": null,
+    "id": 1,
+    "name": "cse"
+  }
+}
  #+END_EXAMPLE
 
 **** /labs/disciplines/<disc_name>
@@ -231,12 +267,12 @@ Type the URL:
 ***** Example Request
  Type the URL:
 #+BEGIN_EXAMPLE
-/labs/disciplines/<disc_name>
+/labs/disciplines/ece
 #+END_EXAMPLE
 
 ***** Example Result
 #+BEGIN_EXAMPLE
-
+[{"discipline": {"dnc": null, "id": 2, "name": "ece"}, "hosted_url": "http://virtual-labs.ac.in/labs/cse01/", "id": 2, "institute": {"coordinator": null, "id": 2, "integration_coordinator": null, "name": "IIT-D"}, "integration_level": 5, "is_auto_hostable": true, "is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true, "is_simulation": true, "is_src_avail": true, "is_web_2_compliant": false, "lab_id": "ece04", "name": "electronics", "number_of_experiments": 9, "remarks": "Completed", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "ec", "status": "Hosted", "type_of_lab": ""}, {"discipline": {"dnc": null, "id": 2, "name": "ece"}, "hosted_url": "http://virtual-labs.ac.in/labs/cse01/", "id": 3, "institute": {"coordinator": null, "id": 3, "integration_coordinator": null, "name": "IIT-R"}, "integration_level": 5, "is_auto_hostable": true, "is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true, "is_simulation": true, "is_src_avail": true, "is_web_2_compliant": false, "lab_id": "ece04", "name": "electronics", "number_of_experiments": 9, "remarks": "Completed", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "ec", "status": "Hosted", "type_of_lab": ""}]
 #+END_EXAMPLE
 
 
@@ -252,12 +288,12 @@ Type the URL:
  Type the URL:
 ***** Example Request
 #+BEGIN_EXAMPLE
-/labs/institutes/<inst_name>
+/labs/institutes/IIIT-H
 #+END_EXAMPLE
 
 ***** Example Result
 #+BEGIN_EXAMPLE
-
+[{"discipline": {"dnc": null, "id": 1, "name": "cse"}, "hosted_url": "http://virtual-labs.ac.in/labs/cse01/", "id": 1, "institute": {"coordinator": null, "id": 1, "integration_coordinator": null, "name": "IIIT-H"}, "integration_level": 5, "is_auto_hostable": true, "is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true, "is_simulation": true, "is_src_avail": true, "is_web_2_compliant": false, "lab_id": "ece04", "name": "electronics", "number_of_experiments": 9, "remarks": "Completed", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "ec", "status": "Hosted", "type_of_lab": ""}]
 #+END_EXAMPLE
 
 
@@ -274,12 +310,12 @@ Type the URL:
 ***** Example Request
  Type the URL:
 #+BEGIN_EXAMPLE
-/labs/institutes/<inst_name>/disciplines/<disc_name>
+/labs/institutes/IIIT-H/disciplines/cse
 #+END_EXAMPLE
 
 ***** Example Result
 #+BEGIN_EXAMPLE
-
+[{"discipline": {"dnc": null, "id": 1, "name": "cse"}, "hosted_url": "http://virtual-labs.ac.in/labs/cse01/", "id": 1, "institute": {"coordinator": null, "id": 1, "integration_coordinator": null, "name": "IIIT-H"}, "integration_level": 5, "is_auto_hostable": true, "is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true, "is_simulation": true, "is_src_avail": true, "is_web_2_compliant": false, "lab_id": "ece04", "name": "electronics", "number_of_experiments": 9, "remarks": "Completed", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "ec", "status": "Hosted", "type_of_lab": ""}]
 #+END_EXAMPLE
 
 
@@ -356,12 +392,12 @@ u'{\n  "coordinator": null, \n  "integration_coordinator": null, \n  "name": "II
 ***** Example Request
  Type the URL:
 #+BEGIN_EXAMPLE
-/institutes/<inst_name>/developers
+/institutes/IIIT-H/developers
 #+END_EXAMPLE
 
 ***** Example Result
 #+BEGIN_EXAMPLE
-
+[{"email_id": null, "id": 3, "name": "Soujanya"}]
 #+END_EXAMPLE
 
 
@@ -494,7 +530,7 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 
 ***** Example Result
 #+BEGIN_EXAMPLE
-
+[{"email_id": null, "id": 1, "name": "soujanya"}, {"email_id": null, "id": 2, "name": "SomeName"}, {"email_id": null, "id": 3, "name": "Soujanya"}]
 #+END_EXAMPLE
 
 - *POST*
