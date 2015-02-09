@@ -245,14 +245,14 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
 }
  #+END_EXAMPLE
 
- - *PUT*
-  + Example Request
-    #+BEGIN_EXAMPLE
+- *PUT*
+ + Example Request
+   #+BEGIN_EXAMPLE
      payload = {"name":"Computer programming"}
-    #+END_EXAMPLE
+   #+END_EXAMPLE
 
-  + Example Result
-    #+BEGIN_EXAMPLE
+ + Example Result
+   #+BEGIN_EXAMPLE
     u'{\n "discipline": {\n "dnc": "sripathi", \n "id": 1, \n "name":
  "sripathi"\n }, \n "hosted_url":
  "http://virtual-labs.ac.in/labs/cse01/", \n "id": 1, \n "institute":
