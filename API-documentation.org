@@ -41,13 +41,14 @@ Following is the list of current REST APIs provided by dataservice:
 - /search [GET]
 
 **** =/labs=
-***** Resource URL
+- Resource URL
 #+BEGIN_EXAMPLE
 /labs
 #+END_EXAMPLE
 
-***** Parameters
+- Parameters
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Name                    | Description                                                                                                   |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|                                                                 |
 | *lab_id*                | This parameter lists the id of a lab. *Example Value:* cse02                                                                                                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *name*                  | Specifies the name of lab. *Example Value:*  Computer Programming                                                                                                              |
@@ -88,14 +89,13 @@ Following is the list of current REST APIs provided by dataservice:
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 - *GET* - Corresponds to retrieving all labs from database 
-***** Example Request
++ Example Request
  Type the URL:
 #+BEGIN_EXAMPLE
 /labs
 #+END_EXAMPLE
 
-***** Example Result
- 
++ Example Result
 #+BEGIN_EXAMPLE
 [{"discipline": {"dnc": null, "id": 1, "name": "cse"}, "hosted_url":
 "http://virtual-labs.ac.in/labs/cse01/", "id": 2, "institute":
@@ -122,13 +122,13 @@ false, "lab_id": "cse02", "name": "Computer Programming",
 
 - *Query String* - Search labs by some specific parameters
 
-***** Example Request
++ Example Request
  Type the URL:
 #+BEGIN_EXAMPLE
 /labs?fields=name&fields=integration_level&fields=repo_url
 #+END_EXAMPLE
 
-***** Example Result
++ Example Result
 
 #+BEGIN_EXAMPLE
 [{"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}, {"integration_level": 5, "name": "Data Structures", "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new"}]
@@ -136,7 +136,7 @@ false, "lab_id": "cse02", "name": "Computer Programming",
 
 
 - *POST* - Corresponds to adding a new lab and related information in the database
-***** Example Request
++ Example Request
 #+BEGIN_EXAMPLE
 json =  {
     "lab_id": "cse02",
@@ -161,7 +161,7 @@ json =  {
 }
 #+END_EXAMPLE
 
-***** Example Result
++ Example Result
 
 #+BEGIN_EXAMPLE
 u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }, \n  "hosted_url": "http://virtual-labs.ac.in/labs/cse01/", \n  "id": 4, \n  "institute": {\n    "coordinator": null, \n    "id": 1, \n    "integration_coordinator": null, \n    "name": "IIIT"\n  }, \n  "integration_level": 5, \n  "is_auto_hostable": true, \n  "is_content_avail": true, \n  "is_deployed": true, \n  "is_phase_2_lab": true, \n  "is_simulation": true, \n  "is_src_avail": true, \n  "is_web_2_compliant": false, \n  "lab_id": "cse01", \n  "name": "Data Structures", \n  "number_of_experiments": 9, \n  "remarks": "Completed", \n  "repo_url": "https://bitbucket.org/virtual-labs/cse01-ds_new", \n  "slug": "ds", \n  "status": "Hosted", \n  "type_of_lab": ""\n}'
