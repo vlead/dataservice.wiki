@@ -105,7 +105,7 @@ Following is the list of current REST APIs provided by dataservice:
  "id": 1, "name": "cse"}, "hosted_url":
  "http://virtual-labs.ac.in/labs/cse01/", "id": 3, "institute":
  {"coordinator": null, "id": 1, "integration_coordinator": null,
- "name": "IIIT"}, "i==ntegration_level": 5, "is_auto_hostable": true,
+ "name": "IIIT"}, "integration_level": 5, "is_auto_hostable": true,
  "is_content_avail": true, "is_deployed": true, "is_phase_2_lab": true,
  "is_simulation": true, "is_src_avail": true, "is_web_2_compliant":
  false, "lab_id": "cse02", "name": "Computer Programming",
@@ -271,6 +271,15 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
 
 **** /labs/<int:id>/<param> 
 - Parameters
+|------+---------------------------------------------------------|
+| Name | Description                                             |
+|------+---------------------------------------------------------|
+| dnc  | Returns the name of the dnc for that discipline         |
+|------+---------------------------------------------------------|
+| id   | Indicates a unique id assigned to the discipline        |
+|------+---------------------------------------------------------|
+| name | Returns the name of the discipline to which lab belongs |
+|------+---------------------------------------------------------|
 
 - *GET* -
  + Example Request
@@ -492,7 +501,13 @@ u'{\n  "dnc": "foo foo@gmail.com", \n  "name": "ece"\n}'
 
 **** /technologies
 - Parameters
-
+|------+------------------------------------------------------|
+| Name | Description                                          |
+|------+------------------------------------------------------|
+| foss | Indicates if technology is free and open source      |
+|------+------------------------------------------------------|
+| name | Returns the name of technology being used by the lab |
+|------+------------------------------------------------------|
 
 - *GET* - Corresponds to retrieving all technologies used by labs from database 
 
@@ -535,6 +550,13 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 
 **** /developers 
 - Parameters
+|----------+----------------------------------------------|
+| Name     | Description                                  |
+|----------+----------------------------------------------|
+| email_id | This refers to the email id of the developer |
+|----------+----------------------------------------------|
+| name     | Returns the name of the lab developer        |
+|----------+----------------------------------------------|
 
 - *GET*
  + Example Request
