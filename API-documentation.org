@@ -253,7 +253,7 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
 
   + Example Result
     #+BEGIN_EXAMPLE
-    u'{\n "discipline": {\n "dnc": "sripathi", \n "id": 1, \n "name":
+  u'{\n "discipline": {\n "dnc": "sripathi", \n "id": 1, \n "name":
  "sripathi"\n }, \n "hosted_url":
  "http://virtual-labs.ac.in/labs/cse01/", \n "id": 1, \n "institute":
  {\n "coordinator": "Prof. Krishnashree Achuthan
