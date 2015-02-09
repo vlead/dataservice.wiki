@@ -91,13 +91,12 @@ Following is the list of current REST APIs provided by dataservice:
 
 - *GET* - Corresponds to retrieving all labs from database 
  + Example Request
- Type the URL:
- #+BEGIN_EXAMPLE
- /labs
- #+END_EXAMPLE
+  #+BEGIN_EXAMPLE
+  /labs
+  #+END_EXAMPLE
 
  + Example Result
- #+BEGIN_EXAMPLE
+  #+BEGIN_EXAMPLE
  [{"discipline": {"dnc": null, "id": 1, "name": "cse"}, "hosted_url":
  "http://virtual-labs.ac.in/labs/cse01/", "id": 2, "institute":
  {"coordinator": null, "id": 1, "integration_coordinator": null,
@@ -118,14 +117,13 @@ Following is the list of current REST APIs provided by dataservice:
  "number_of_experiments": 9, "remarks": "Completed", "repo_url":
  "https://bitbucket.org/virtual-labs/cse01-ds_new", "slug": "cp",
  "status": "Hosted", "type_of_lab": ""}]
- #+END_EXAMPLE
+  #+END_EXAMPLE
 
 
 - *Query String* - Search labs by some specific parameters
 
  + Example Request
-  Type the URL:
-   #+BEGIN_EXAMPLE
+  #+BEGIN_EXAMPLE
   /labs?fields=name&fields=integration_level&fields=repo_url
   #+END_EXAMPLE
 
@@ -179,8 +177,7 @@ u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }
 
 - *GET* - 
  + Example Request
-  Type the URl 
-   #+BEGIN_EXAMPLE
+  #+BEGIN_EXAMPLE
    /labs/1 
    #+END_EXAMPLE
 
@@ -240,7 +237,6 @@ u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }
 
 - *GET* -
  + Example Request
-  Type the URL:
    #+BEGIN_EXAMPLE
    /labs/1/discipline
    #+END_EXAMPLE
@@ -266,10 +262,9 @@ u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }
 
 - *GET*
  + Example Request
-  Type the URL:
    #+BEGIN_EXAMPLE
     /labs/disciplines/ece
-    #+END_EXAMPLE
+   #+END_EXAMPLE
 
  + Example Result
    #+BEGIN_EXAMPLE
@@ -287,7 +282,7 @@ u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }
 
 - *GET*
  + Example Request
-  Type the URL:
+  
    #+BEGIN_EXAMPLE
    /labs/institutes/IIIT-H
    #+END_EXAMPLE
@@ -309,7 +304,6 @@ u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }
 
 - *GET*
  + Example Request
-  Type the URL:
    #+BEGIN_EXAMPLE
    /labs/institutes/IIIT-H/disciplines/cse
    #+END_EXAMPLE
@@ -328,7 +322,9 @@ u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }
 
 - Parameters
 
+
 |-------------------------+-------------------------------------------------------------------|
+| Name                    | Description                                                       |   |-------------------------+-------------------------------------------------------------------|
 | coordinator             | Returns the name of the coordinator of that institute             |
 |-------------------------+-------------------------------------------------------------------|
 | integration_coordinator | Returns the name of the integration coordinator of that institute |
@@ -339,7 +335,6 @@ u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }
 - *GET* - Corresponds to retrieving all institutes from database 
 
  + Example Request
-  Type the URL:
    #+BEGIN_EXAMPLE
    /institutes
    #+END_EXAMPLE
@@ -391,7 +386,6 @@ u'{\n  "coordinator": null, \n  "integration_coordinator": null, \n  "name": "II
 
 - *GET*
  + Example Request
-  Type the URL:
    #+BEGIN_EXAMPLE
    /institutes/IIIT-H/developers
    #+END_EXAMPLE
@@ -410,6 +404,8 @@ u'{\n  "coordinator": null, \n  "integration_coordinator": null, \n  "name": "II
 
 - Parameters
 |------+---------------------------------------------------------|
+| Name | Description                                             |
+|------+---------------------------------------------------------|
 | dnc  | Returns the name of the dnc for that discipline         |
 |------+---------------------------------------------------------|
 | name | Returns the name of the discipline to which lab belongs |
@@ -417,7 +413,6 @@ u'{\n  "coordinator": null, \n  "integration_coordinator": null, \n  "name": "II
 
 - *GET* - Corresponds to retrieving all disciplines from database 
  + Example Request
-  Type the URL:
    #+BEGIN_EXAMPLE
    /disciplines
    #+END_EXAMPLE
@@ -471,7 +466,6 @@ u'{\n  "dnc": "foo foo@gmail.com", \n  "name": "ece"\n}'
 - *GET* - Corresponds to retrieving all technologies used by labs from database 
 
  + Example Request
-  Type the URL:
    #+BEGIN_EXAMPLE
    /technologies
    #+END_EXAMPLE
@@ -523,7 +517,6 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 
 - *GET*
  + Example Request
-  Type the URL:
    #+BEGIN_EXAMPLE
    /developers
    #+END_EXAMPLE
