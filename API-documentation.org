@@ -87,8 +87,7 @@ Following is the list of current REST APIs provided by dataservice:
 | *is_phase_2_lab*        | This boolean parameter enhances the fact if the lab is selected for Phase 2 process.                                                                                           |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
- - *GET* - Corresponds to retrieving all labs from database 
- 
+- *GET* - Corresponds to retrieving all labs from database 
 ***** Example Request
  Type the URL:
 #+BEGIN_EXAMPLE
@@ -176,10 +175,9 @@ u'{\n  "discipline": {\n    "dnc": null, \n    "id": 1, \n    "name": "cse"\n  }
 #+END_EXAMPLE
 
 ***** Parameters
- 
 
-- *GET*
- ***** Example Request
+- *GET* - 
+***** Example Request
 Type the URl 
 #+BEGIN_EXAMPLE
 /labs/<int:id>
