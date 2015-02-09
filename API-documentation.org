@@ -24,7 +24,7 @@
 *** Resources
 Following is the list of current REST APIs provided by dataservice:
 - /labs [GET, POST]
-- /labs/<int:id> [GET, PUT]
+- /labs/\<int:id> [GET, PUT]
 - /labs/<int:id>/<param> [GET]  toask: POST ??
 - /labs/disciplines/<disc_name> [GET]
 - /labs/institutes/<inst_name> [GET]
