@@ -541,6 +541,15 @@ false, "lab_id": "ece04", "name": "electronics",
 
 **** /institutes/<int:id>
 - Parameters
+|-------------------------+-------------------------------------------------------------------|
+| Name                    | Description                                                       |
+|-------------------------+-------------------------------------------------------------------|
+| coordinator             | Returns the name of the coordinator of that institute             |
+|-------------------------+-------------------------------------------------------------------|
+| integration_coordinator | Returns the name of the integration coordinator of that institute |
+|-------------------------+-------------------------------------------------------------------|
+| name                    | Returns the name of the institute                                 |
+|-------------------------+-------------------------------------------------------------------|
 
 - *PUT*
  + Example Request
@@ -557,6 +566,16 @@ false, "lab_id": "ece04", "name": "electronics",
 
 **** /institutes/<inst_name>/developers
 - Parameters
+|----------+----------------------------------------------------------|
+| Name     | Description                                              |
+|----------+----------------------------------------------------------|
+| email_id | Returns the email id of the lab developer                |
+|----------+----------------------------------------------------------|
+| id       | Indicates the unique id by which developer is identified |
+|----------+----------------------------------------------------------|
+| name     | Returns the name of developer                            |
+|----------+----------------------------------------------------------|
+
 
 - *GET*
  + Example Request
@@ -605,6 +624,13 @@ u'{\n  "dnc": "foo foo@gmail.com", \n  "name": "ece"\n}'
 
 **** /disciplines/<int:id>
 - Parameters
+|------+---------------------------------------------------------|
+| Name | Description                                             |
+|------+---------------------------------------------------------|
+| dnc  | Returns the name of the dnc for that discipline         |
+|------+---------------------------------------------------------|
+| name | Returns the name of the discipline to which lab belongs |
+|------+---------------------------------------------------------|
 
 - *PUT*
  + Example Request
@@ -654,6 +680,14 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 
 **** /technologies/<int:id> 
 - Parameters
+|------+------------------------------------------------------|
+| Name | Description                                          |
+|------+------------------------------------------------------|
+| foss | Indicates if technology is free and open source      |
+|------+------------------------------------------------------|
+| name | Returns the name of technology being used by the lab |
+|------+------------------------------------------------------|
+
 
 - *PUT*
  + Example Request
@@ -674,7 +708,9 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 |----------+----------------------------------------------|
 | email_id | This refers to the email id of the developer |
 |----------+----------------------------------------------|
-| name     | Returns the name of the lab developer        |
+| id       | Returns the unique id of developer           |
+|----------+----------------------------------------------|
+| name     | Returns name of the lab developer            |
 |----------+----------------------------------------------|
 
 - *GET*
@@ -709,6 +745,15 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
 
 **** /developers/<int:id> 
 - Parameters
+|----------+----------------------------------------------|
+| Name     | Description                                  |
+|----------+----------------------------------------------|
+| email_id | This refers to the email id of the developer |
+|----------+----------------------------------------------|
+| id       | Returns the unique id of developer           |
+|----------+----------------------------------------------|
+| name     | Returns name of the lab developer            |
+|----------+----------------------------------------------|
 
 - *PUT*
  + Example Request
