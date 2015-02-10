@@ -19,17 +19,17 @@
 |--------+----------------------------------------------|
 
 - *Client Errors*
-- *HTTP Redirects*
 
 *** Resources
 Following is the list of current REST APIs provided by dataservice:
 #+BEGIN_SRC 
 - /labs [GET, POST]
 - /labs/<int:id> [GET, PUT]
-- /labs/<int:id>/<param> [GET]  toask: POST ??
+- /labs/<int:id>/<param> [GET]  
 - /labs/disciplines/<disc_name> [GET]
 - /labs/institutes/<inst_name> [GET]
 - /labs/institutes/<inst_name>/disciplines/<disc_name> [GET]
+- /labs/<int:id>/experiments [GET]
 - /institutes [GET, POST]
 - /institutes/<int:id> [PUT]
 - /institutes/<inst_name>/developers [GET]
@@ -39,6 +39,8 @@ Following is the list of current REST APIs provided by dataservice:
 - /technologies/<int:id> [PUT]
 - /developers [GET, POST]
 - /developers/<int:id> [PUT]
+- /experiments [POST]
+- /experiments/<int:id> [PUT]
 - /search [GET]
 #+END_SRC
 
@@ -205,6 +207,47 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
 
 **** /labs/<int:id>
 - Parameters
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Name                    | Description                                                                                                                                                                    |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *lab_id*                | This parameter lists the id of a lab. *Example Value:* cse02                                                                                                                   |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *name*                  | Specifies the name of lab. *Example Value:*  Computer Programming                                                                                                              |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *slug*                  | Part of the url which identifies a lab uniquely. *Example Value:* cse01-ds_new in https://bitbucket.org/virtual-labs/cse01-ds_new                                              |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *discipline*            | Returns a dictionary with details of lab discipline. *Example Value:* {"dnc": null, "id": 1, "name": "cse"}                                                                    |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *institute*             | Returns a dictionary with details of the institute to which the lab belongs. *Example Value:* {"coordinator": null, "id": 1, "integration_coordinator": null, "name": "IIIT" } |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *repo_url*              | Returns the url of the repository, in which the sources of lab are present. *Example Value:* https://bitbucket.org/virtual-labs/cse01-ds_new                                   |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *hosted_url*            | Specifies the url, where lab is hosted. *Example Value:* http://virtual-labs.ac.in/labs/cse01/                                                                                 |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *number_of_experiments* | Returns a number equivalent to total experiments in a lab.                                                                                                                     |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *integration_level*     | Returns an integer, specifying the integration status of the lab                                                                                                               |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *type_of_lab*           | Specifies the lab type in form of a string. *Example Value:* Simulation Lab                                                                                                    |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *remarks*               | Specifies any comments added by the lab developer in the form of strings.                                                                                                      |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *status*                | Returns the string specifying if the lab is hosted or not.                                                                                                                     |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_src_avail*          | When set to either true or false, this parameter indicates if the sources are available or not.                                                                                |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_deployed*           | This boolean parameter indicates if the lab is deployed or not.                                                                                                                |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_content_avail*      | This boolean parameter indicates if the content of the lab is present on the hosted url.                                                                                       |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_simulation*         | Indicates a lab is not a simulation lab, if set to false.                                                                                                                      |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_web_2_compliant*    | When set to either true or false, this parameter indicates if the lab is web 2.0 compliant or not.                                                                             |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_auto_hostable*      | This parameter, when set to true or false, indicates if the lab is auto hostable.                                                                                              |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *is_phase_2_lab*        | This boolean parameter enhances the fact if the lab is selected for Phase 2 process.                                                                                           |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 - *GET* - 
  + Example Request
@@ -424,6 +467,39 @@ false, "lab_id": "ece04", "name": "electronics",
 "status": "Hosted", "type_of_lab": ""}]
   #+END_SRC
 
+**** /labs/<int:id>/experiments
+- Parameters
+|----------------+------------------------------------------------------------------|
+| Name           | Description                                                      |
+|----------------+------------------------------------------------------------------|
+| content_url    | Retrieves the url, where one can find the content of experiment  |
+|----------------+------------------------------------------------------------------|
+| id             | Indicates the unique id of experiment                            |
+|----------------+------------------------------------------------------------------|
+| lab:id         | Indicates id of the lab to which experiment belongs              |
+|----------------+------------------------------------------------------------------|
+| name           | Returns name of the experiment                                   |
+|----------------+------------------------------------------------------------------|
+| simulation_url | Retrieves the url, where simulation of the experiment is present |
+|----------------+------------------------------------------------------------------|
+
+
+- *GET*
+ + Example Request
+   #+BEGIN_SRC
+   /labs/3/experiments
+   #+END_SRC
+
+ + Example Result
+   #+BEGIN_SRC
+   [{"content_url": "www.bitbucket.com", "id": 1, "lab": {"id": 3},
+"name": "String Matching Experiment", "simulation_url":
+"virtual-labs.ac.in"}, {"content_url": "www.bitbucket.com", "id": 2,
+"lab": {"id": 3}, "name": "Some Experiment", "simulation_url":
+"virtual-labs.ac.in"}, {"content_url": "www.bitbucket.com", "id": 5,
+"lab": {"id": 3}, "name": "Some Experiment 3.1", "simulation_url":
+"virtual-labs.ac.in"}]
+   #+END_SRC
 
 **** /institutes
 - Parameters
@@ -437,7 +513,7 @@ false, "lab_id": "ece04", "name": "electronics",
 | name                    | Returns the name of the institute                                 |
 |-------------------------+-------------------------------------------------------------------|
 
-- *GET* - Corresponds to retrieving all institutes from database 
+- *GET* 
 
  + Example Request
    #+BEGIN_SRC
@@ -450,7 +526,7 @@ false, "lab_id": "ece04", "name": "electronics",
 "IIIT"}]
    #+END_SRC
 
-- *POST* - Corresponds to adding a new institute in the database
+- *POST* 
  + Example Request
    #+BEGIN_SRC
   json = { "name": "IIT-R" }
@@ -504,7 +580,7 @@ false, "lab_id": "ece04", "name": "electronics",
 | name | Returns the name of the discipline to which lab belongs |
 |------+---------------------------------------------------------|
 
-- *GET* - Corresponds to retrieving all disciplines from database 
+- *GET* 
  + Example Request
    #+BEGIN_SRC
    /disciplines
@@ -515,7 +591,7 @@ false, "lab_id": "ece04", "name": "electronics",
 [{"dnc": null, "name": "cse"}, {"dnc": null, "name": "mech"}]
   #+END_SRC
 
-- *POST* - Corresponds to adding a new institute in the database
+- *POST* 
  + Example Request 
   #+BEGIN_SRC
 json = { "name": "ece", "dnc": "foo foo@gmail.com" }
@@ -552,7 +628,7 @@ u'{\n  "dnc": "foo foo@gmail.com", \n  "name": "ece"\n}'
 | name | Returns the name of technology being used by the lab |
 |------+------------------------------------------------------|
 
-- *GET* - Corresponds to retrieving all technologies used by labs from database 
+- *GET* 
 
  + Example Request
    #+BEGIN_SRC
@@ -564,7 +640,7 @@ u'{\n  "dnc": "foo foo@gmail.com", \n  "name": "ece"\n}'
 [{"foss": false, "name": "Java"}]
   #+END_SRC
 
-- *POST* - Corresponds to adding a new institute in the database
+- *POST* 
  + Example Request
   #+BEGIN_SRC
 json = { "name": "Java", "foss": "false" }
@@ -645,4 +721,67 @@ u'{\n  "foss": false, \n  "name": "Java"\n}'
   u'{\n "email_id": "soujanya@vlabs.ac.in",\n "id": 3,\n "name":
 "Soujanya"\n}'
 
+  #+END_SRC
+
+**** /experiments
+- Parameters
+|----------------+------------------------------------------------------------------|
+| Name           | Description                                                      |
+|----------------+------------------------------------------------------------------|
+| content_url    | Retrieves the url, where one can find the content of experiment  |
+|----------------+------------------------------------------------------------------|
+| id             | Indicates the unique id of experiment                            |
+|----------------+------------------------------------------------------------------|
+| lab:id         | Indicates id of the lab to which experiment belongs              |
+|----------------+------------------------------------------------------------------|
+| name           | Returns name of the experiment                                   |
+|----------------+------------------------------------------------------------------|
+| simulation_url | Retrieves the url, where simulation of the experiment is present |
+|----------------+------------------------------------------------------------------|
+
+
+- *POST*
+ + Example Request
+  #+BEGIN_SRC
+   { "lab_id": 3, ... "name":"Searching and Sorting",
+... "content_url":"http://deploy.virtual-labs.ac.in/labs/cse04",
+... "simulation_url":"http://deploy.virtual-labs.ac.in/labs/cse04" }
+  #+END_SRC
+
+ + Example Result
+  #+BEGIN_SRC
+  u'{\n "content_url": "http://deploy.virtual-labs.ac.in/labs/cse04", \n
+"id": 6, \n "lab": {\n "id": 3\n }, \n "name": "Searching and
+Sorting", \n "simulation_url":
+"http://deploy.virtual-labs.ac.in/labs/cse04"\n}'
+  #+END_SRC
+
+
+**** /experiments/<int:id>
+- Parameters
+|----------------+------------------------------------------------------------------|
+| Name           | Description                                                      |
+|----------------+------------------------------------------------------------------|
+| content_url    | Retrieves the url, where one can find the content of experiment  |
+|----------------+------------------------------------------------------------------|
+| id             | Indicates the unique id of experiment                            |
+|----------------+------------------------------------------------------------------|
+| lab:id         | Indicates id of the lab to which experiment belongs              |
+|----------------+------------------------------------------------------------------|
+| name           | Returns name of the experiment                                   |
+|----------------+------------------------------------------------------------------|
+| simulation_url | Retrieves the url, where simulation of the experiment is present |
+|----------------+------------------------------------------------------------------|
+
+- *PUT*
+ + Example Request
+  #+BEGIN_SRC
+  data={"name":"String Matching"}
+  #+END_SRC
+
+ + Example Result
+  #+BEGIN_SRC
+  u'{\n "content_url": "www.bitbucket.com", \n "id": 3, \n "lab": {\n
+"id": 2\n }, \n "name": "String Matching", \n "simulation_url":
+"virtual-labs.ac.in"\n}'
   #+END_SRC
