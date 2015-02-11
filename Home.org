@@ -1,0 +1,7 @@
+Welcome to the dataservice wiki!
+
+
+Storing data is an invaluable part of any web-based service or application nowadays. Virtual Labs not only has a centralized database for storing myraid information about various labs but it also provides the data as a service.
+
+
+Virtual Labs achieved this by building a small application which facilitates storing, retrieval and querying of that data over web-based or HTTP APIs.
