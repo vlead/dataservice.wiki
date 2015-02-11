@@ -208,17 +208,21 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
 **** /labs/<int:id>
 - Parameters
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Name                    | Description                                                                                                                                                                    |
+| Name                    | Description                                                                                                   
+                                                                 |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *lab_id*                | This parameter lists the id of a lab. *Example Value:* cse02                                                                                                                   |
+| *id*                    | Indicates the unique id of the lab. *Example Value:* 2                                                                                                                  |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *lab_id*                | This parameter lists the lab id, not necessarily unique. *Example Value:* cse02                                                                                                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *name*                  | Specifies the name of lab. *Example Value:*  Computer Programming                                                                                                              |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *slug*                  | Part of the url which identifies a lab uniquely. *Example Value:* cse01-ds_new in https://bitbucket.org/virtual-labs/cse01-ds_new                                              |
+| *slug*                  | Part of the url which identifies a lab uniquely. *Example Value:* ds in ds.virtual-labs.ac.in                                          |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *discipline*            | Returns a dictionary with details of lab discipline. *Example Value:* {"dnc": null, "id": 1, "name": "cse"}                                                                    |
+| *discipline*            | Returns a dictionary with details of lab discipline. *Example Value:* {"dnc": "sripathi", "id": 1, "name": "cse"}                                                                    |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *institute*             | Returns a dictionary with details of the institute to which the lab belongs. *Example Value:* {"coordinator": null, "id": 1, "integration_coordinator": null, "name": "IIIT" } |
+| *institute*             | Returns a dictionary with details of the institute to which the lab belongs. *Example Value:* {"coordinator": "Prof. Krishnashree Achuthan
+ <krishna@amrita.edu>", "id": 1, "integration_coordinator": null, "name": "IIIT" } |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *repo_url*              | Returns the url of the repository, in which the sources of lab are present. *Example Value:* https://bitbucket.org/virtual-labs/cse01-ds_new                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -228,7 +232,7 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *integration_level*     | Returns an integer, specifying the integration status of the lab                                                                                                               |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *type_of_lab*           | Specifies the lab type in form of a string. *Example Value:* Simulation Lab                                                                                                    |
+| *type_of_lab*           | Specifies the lab type in form of a string. *Example Value:* Simulation Lab, Remote Triggered Lab                                                                                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *remarks*               | Specifies any comments added by the lab developer in the form of strings.                                                                                                      |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -347,17 +351,21 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
 **** /labs/disciplines/<disc_name>
 - Parameters
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Name                    | Description                                                                                                                                                                    |
+| Name                    | Description                                                                                                   
+                                                                 |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *lab_id*                | This parameter lists the id of a lab. *Example Value:* cse02                                                                                                                   |
+| *id*                    | Indicates the unique id of the lab. *Example Value:* 2                                                                                                                  |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *lab_id*                | This parameter lists the lab id, not necessarily unique. *Example Value:* cse02                                                                                                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *name*                  | Specifies the name of lab. *Example Value:*  Computer Programming                                                                                                              |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *slug*                  | Part of the url which identifies a lab uniquely. *Example Value:* cse01-ds_new in https://bitbucket.org/virtual-labs/cse01-ds_new                                              |
+| *slug*                  | Part of the url which identifies a lab uniquely. *Example Value:* ds in ds.virtual-labs.ac.in                                          |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *discipline*            | Returns a dictionary with details of lab discipline. *Example Value:* {"dnc": null, "id": 1, "name": "cse"}                                                                    |
+| *discipline*            | Returns a dictionary with details of lab discipline. *Example Value:* {"dnc": "sripathi", "id": 1, "name": "cse"}                                                                    |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *institute*             | Returns a dictionary with details of the institute to which the lab belongs. *Example Value:* {"coordinator": null, "id": 1, "integration_coordinator": null, "name": "IIIT" } |
+| *institute*             | Returns a dictionary with details of the institute to which the lab belongs. *Example Value:* {"coordinator": "Prof. Krishnashree Achuthan
+ <krishna@amrita.edu>", "id": 1, "integration_coordinator": null, "name": "IIIT" } |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *repo_url*              | Returns the url of the repository, in which the sources of lab are present. *Example Value:* https://bitbucket.org/virtual-labs/cse01-ds_new                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -367,7 +375,7 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *integration_level*     | Returns an integer, specifying the integration status of the lab                                                                                                               |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *type_of_lab*           | Specifies the lab type in form of a string. *Example Value:* Simulation Lab                                                                                                    |
+| *type_of_lab*           | Specifies the lab type in form of a string. *Example Value:* Simulation Lab, Remote Triggered Lab                                                                                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *remarks*               | Specifies any comments added by the lab developer in the form of strings.                                                                                                      |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -421,17 +429,21 @@ false, "lab_id": "ece04", "name": "electronics",
 **** /labs/institutes/<inst_name>
 - Parameters
  |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Name                    | Description                                                                                                                                                                    |
+| Name                    | Description                                                                                                   
+                                                                 |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *lab_id*                | This parameter lists the id of a lab. *Example Value:* cse02                                                                                                                   |
+| *id*                    | Indicates the unique id of the lab. *Example Value:* 2                                                                                                                  |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *lab_id*                | This parameter lists the lab id, not necessarily unique. *Example Value:* cse02                                                                                                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *name*                  | Specifies the name of lab. *Example Value:*  Computer Programming                                                                                                              |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *slug*                  | Part of the url which identifies a lab uniquely. *Example Value:* cse01-ds_new in https://bitbucket.org/virtual-labs/cse01-ds_new                                              |
+| *slug*                  | Part of the url which identifies a lab uniquely. *Example Value:* ds in ds.virtual-labs.ac.in                                          |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *discipline*            | Returns a dictionary with details of lab discipline. *Example Value:* {"dnc": null, "id": 1, "name": "cse"}                                                                    |
+| *discipline*            | Returns a dictionary with details of lab discipline. *Example Value:* {"dnc": "sripathi", "id": 1, "name": "cse"}                                                                    |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *institute*             | Returns a dictionary with details of the institute to which the lab belongs. *Example Value:* {"coordinator": null, "id": 1, "integration_coordinator": null, "name": "IIIT" } |
+| *institute*             | Returns a dictionary with details of the institute to which the lab belongs. *Example Value:* {"coordinator": "Prof. Krishnashree Achuthan
+ <krishna@amrita.edu>", "id": 1, "integration_coordinator": null, "name": "IIIT" } |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *repo_url*              | Returns the url of the repository, in which the sources of lab are present. *Example Value:* https://bitbucket.org/virtual-labs/cse01-ds_new                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -441,7 +453,7 @@ false, "lab_id": "ece04", "name": "electronics",
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *integration_level*     | Returns an integer, specifying the integration status of the lab                                                                                                               |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *type_of_lab*           | Specifies the lab type in form of a string. *Example Value:* Simulation Lab                                                                                                    |
+| *type_of_lab*           | Specifies the lab type in form of a string. *Example Value:* Simulation Lab, Remote Triggered Lab                                                                                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *remarks*               | Specifies any comments added by the lab developer in the form of strings.                                                                                                      |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -461,6 +473,7 @@ false, "lab_id": "ece04", "name": "electronics",
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *is_phase_2_lab*        | This boolean parameter enhances the fact if the lab is selected for Phase 2 process.                                                                                           |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
 
 - *GET*
  + Example Request
@@ -488,17 +501,21 @@ false, "lab_id": "ece04", "name": "electronics",
 **** /labs/institutes/<inst_name>/disciplines/<disc_name>
 - Parameters
  |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Name                    | Description                                                                                                                                                                    |
+| Name                    | Description                                                                                                   
+                                                                 |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *lab_id*                | This parameter lists the id of a lab. *Example Value:* cse02                                                                                                                   |
+| *id*                    | Indicates the unique id of the lab. *Example Value:* 2                                                                                                                  |
+|-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *lab_id*                | This parameter lists the lab id, not necessarily unique. *Example Value:* cse02                                                                                                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *name*                  | Specifies the name of lab. *Example Value:*  Computer Programming                                                                                                              |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *slug*                  | Part of the url which identifies a lab uniquely. *Example Value:* cse01-ds_new in https://bitbucket.org/virtual-labs/cse01-ds_new                                              |
+| *slug*                  | Part of the url which identifies a lab uniquely. *Example Value:* ds in ds.virtual-labs.ac.in                                          |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *discipline*            | Returns a dictionary with details of lab discipline. *Example Value:* {"dnc": null, "id": 1, "name": "cse"}                                                                    |
+| *discipline*            | Returns a dictionary with details of lab discipline. *Example Value:* {"dnc": "sripathi", "id": 1, "name": "cse"}                                                                    |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *institute*             | Returns a dictionary with details of the institute to which the lab belongs. *Example Value:* {"coordinator": null, "id": 1, "integration_coordinator": null, "name": "IIIT" } |
+| *institute*             | Returns a dictionary with details of the institute to which the lab belongs. *Example Value:* {"coordinator": "Prof. Krishnashree Achuthan
+ <krishna@amrita.edu>", "id": 1, "integration_coordinator": null, "name": "IIIT" } |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *repo_url*              | Returns the url of the repository, in which the sources of lab are present. *Example Value:* https://bitbucket.org/virtual-labs/cse01-ds_new                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -508,7 +525,7 @@ false, "lab_id": "ece04", "name": "electronics",
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *integration_level*     | Returns an integer, specifying the integration status of the lab                                                                                                               |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *type_of_lab*           | Specifies the lab type in form of a string. *Example Value:* Simulation Lab                                                                                                    |
+| *type_of_lab*           | Specifies the lab type in form of a string. *Example Value:* Simulation Lab, Remote Triggered Lab                                                                                                   |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *remarks*               | Specifies any comments added by the lab developer in the form of strings.                                                                                                      |
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
