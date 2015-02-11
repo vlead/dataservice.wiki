@@ -2,7 +2,7 @@
 
 
 ** REST APIs
-- All API access is over HTTPS and data is sent and received as JSON. 
+- All API access is over HTTP and data is sent and received as JSON. 
 - To use the API layer, your application will make an HTTP request and parse the response. 
 - The response format is JSON.
 - Your methods will be the standard HTTP methods like GET, PUT and POST.
