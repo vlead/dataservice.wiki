@@ -11,5 +11,5 @@ Below are the steps to be followed for the migration procedure:
 5. Run the `src/dbsetup.py` script.
 6. Make sure the same database name is correctly placed in `src/config.py`
 7. Finally run the script: `python normalize_sanitize_migrate_old_to_new_data.py`
-8. Watch and wait the data migrate!
+8. Wait and watch the data migrate!
 9. Verify, if everything went correctly.
