@@ -5,3 +5,9 @@ Storing data is an invaluable part of any web-based service or application nowad
 
 
 Virtual Labs achieved this by building a small application which facilitates storing, retrieval and querying of that data over web-based or HTTP APIs.
+
+
+The dataservice architecture diagram can be found at the following link:
+
+https://docs.google.com/a/vlabs.ac.in/drawings/d/1ZXPRFUUH4UQ964lnx5-akXEYQ5UNWXnPAuUzDoKBH_g/edit
+
