@@ -346,7 +346,7 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
 }
    #+END_SRC
 
-**** /labs/disciplines/<disc_name>
+**** /labs/disciplines/<disc_id>
 - Parameters
 |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Name                    | Description                                                                                                                                                                    |
@@ -395,7 +395,7 @@ Structures", \n "number_of_experiments": 9, \n "remarks": "Completed",
 - *GET*
  + Example Request
    #+BEGIN_SRC
-    /labs/disciplines/ece
+    /labs/disciplines/2
    #+END_SRC
 
  + Example Result
@@ -422,7 +422,7 @@ false, "lab_id": "ece04", "name": "electronics",
 "status": "Hosted", "type_of_lab": ""}]
  #+END_SRC
 
-**** /labs/institutes/<inst_name>
+**** /labs/institutes/<inst_id>
 - Parameters
  |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Name                    | Description                                                                                                                                                                    |
@@ -472,7 +472,7 @@ false, "lab_id": "ece04", "name": "electronics",
  + Example Request
   
    #+BEGIN_SRC
-   /labs/institutes/IIIT-H
+   /labs/institutes/1
    #+END_SRC
 
  + Example Result
@@ -491,7 +491,7 @@ false, "lab_id": "ece04", "name": "electronics",
 
 
 
-**** /labs/institutes/<inst_name>/disciplines/<disc_name>
+**** /labs/institutes/<inst_id>/disciplines/<disc_id>
 - Parameters
  |-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Name                    | Description                                                                                                                                                                    |
@@ -540,7 +540,7 @@ false, "lab_id": "ece04", "name": "electronics",
 - *GET*
  + Example Request
    #+BEGIN_SRC
-   /labs/institutes/IIIT-H/disciplines/cse
+   /labs/institutes/1/disciplines/cse
    #+END_SRC
 
  + Example Result
@@ -654,7 +654,7 @@ false, "lab_id": "ece04", "name": "electronics",
   #+END_SRC
 
 
-**** /institutes/<inst_name>/developers
+**** /institutes/<inst_id>/developers
 - Parameters
 |----------+----------------------------------------------------------|
 | Name     | Description                                              |
@@ -670,7 +670,7 @@ false, "lab_id": "ece04", "name": "electronics",
 - *GET*
  + Example Request
    #+BEGIN_SRC
-   /institutes/IIIT-H/developers
+   /institutes/1/developers
    #+END_SRC
 
  + Example Result
